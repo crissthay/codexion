@@ -8,7 +8,10 @@ SRC     = main.c \
 		parse.c \
 		ultis.c \
 		routine.c \
-		burn.c
+		burn.c \
+		filo.c \
+		heap.c \
+		clean.c
 OBJ     = $(SRC:.c=.o)
 
 all: $(NAME)

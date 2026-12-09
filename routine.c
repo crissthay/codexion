@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:13:30 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/11/18 18:13:31 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/11/21 14:56:10 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,56 +22,6 @@ int	is_stopped(t_config *config)
     return (is_stopped);
 }
 
-void	take_dongles(t_coder *coder)
-{
-	t_dongle	*first;
-	t_dongle	*second;
-
-	if (coder->id % 2 == 1)
-	{
-		first = coder->left;
-		second = coder->right;
-	}
-	else
-	{
-		first = coder->right;
-		second = coder->left;
-	}
-    pthread_mutex_lock(&first->mutex);
-    print_log(coder, "has taken a dongle");
-    pthread_mutex_lock(&second->mutex);
-    print_log(coder, "has taken a dongle");
-
-}
-
-void	*coder_routine(void *arg)
-{
-	t_coder	*coder;
-	int		i;
-
-	coder = (t_coder *)arg;
-	i = 0;
-	while (!is_stopped(coder->config))
-	{
-		take_dongles(coder);
-		pthread_mutex_lock(&coder->config->state_mutex);
-		coder->last_compile = get_time_ms();
-		pthread_mutex_unlock(&coder->config->state_mutex);
-		print_log(coder, "is compiling");
-		ms_sleep(coder->config->time_to_compile);
-		pthread_mutex_lock(&coder->config->state_mutex);
-		coder->compiles++;
-		pthread_mutex_unlock(&coder->config->state_mutex);
-		put_dongles(coder);
-		print_log(coder, "is debugging");
-		ms_sleep(coder->config->time_to_debug);
-		print_log(coder, "is refactoring");
-		ms_sleep(coder->config->time_to_refactor);
-		i++;
-	}
-	return (NULL);
-}
-
 int	init_dongles(t_config *config)
 {
     config->dongles = malloc(sizeof(t_dongle) * config->number_of_coders);
@@ -82,6 +32,9 @@ int	init_dongles(t_config *config)
     while (i < config->number_of_coders)
     {
         pthread_mutex_init(&config->dongles[i].mutex, NULL);
+		pthread_cond_init(&config->dongles[i].cond, NULL);
+		config->dongles[i].seq = 0;
+		config->dongles[i].queue.size = 0;
         config->dongles[i].taken = 0;
         config->dongles[i].available_at = 0;
         i++;
@@ -89,8 +42,43 @@ int	init_dongles(t_config *config)
     return (1);
 }
 
-void	put_dongles(t_coder *coder)
+static void	*lonely_coder(t_coder *coder)
 {
-	pthread_mutex_unlock(&coder->left->mutex);
-	pthread_mutex_unlock(&coder->right->mutex);
+	print_log(coder, "has taken a dongle");
+	while (!is_stopped(coder->config))
+		usleep(500);
+	return (NULL);
+}
+
+static void	do_compile(t_coder *coder)
+{
+	pthread_mutex_lock(&coder->config->state_mutex);
+	coder->last_compile = get_time_ms();
+	pthread_mutex_unlock(&coder->config->state_mutex);
+	print_log(coder, "is compiling");
+	ms_sleep(coder->config->time_to_compile);
+	pthread_mutex_lock(&coder->config->state_mutex);
+	coder->compiles++;
+	pthread_mutex_unlock(&coder->config->state_mutex);
+	put_dongles(coder);
+}
+
+void	*coder_routine(void *arg)
+{
+	t_coder	*coder;
+
+	coder = (t_coder *)arg;
+	if (coder->config->number_of_coders == 1)
+		return (lonely_coder(coder));
+	while (!is_stopped(coder->config))
+	{
+		if (!take_dongles(coder))
+			break ;
+		do_compile(coder);
+		print_log(coder, "is debugging");
+		ms_sleep(coder->config->time_to_debug);
+		print_log(coder, "is refactoring");
+		ms_sleep(coder->config->time_to_refactor);
+	}
+	return (NULL);
 }

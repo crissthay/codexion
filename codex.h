@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:12:25 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/11/18 18:56:01 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/11/21 14:57:54 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,28 @@
 #include <sys/time.h>
 
 
+#include <time.h>
+
+typedef struct s_req
+{
+	long	key;
+	int		id;
+}	t_req;
+
+typedef struct s_heap
+{
+	t_req	items[2];
+	int		size;
+}	t_heap;
+
 typedef struct s_dongle
 {
 	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;
 	int				taken;
 	long			available_at;
+	long			seq;
+	t_heap			queue;
 }	t_dongle;
 
 typedef struct s_config
@@ -61,6 +78,9 @@ int is_valid_number(char *str);
 int is_max(char *str);
 int	init_dongles(t_config *config);
 int	is_stopped(t_config *config);
+int		take_dongles(t_coder *coder);
+int	print_error(char *msg);
+
 
 //long
 long	get_time_ms(void);
@@ -72,6 +92,11 @@ void	*coder_routine(void *arg);
 void	ms_sleep(long ms);
 void	put_dongles(t_coder *coder);
 void	*monitor_routine(void *arg);
+void	heap_push(t_heap *heap, long key, int id);
+void	heap_pop(t_heap *heap);
+void	put_dongles(t_coder *coder);
+void	print_burnout(t_coder *coder);
+void	cleanup(t_config *config, t_coder *coders);
 
 
 //t
