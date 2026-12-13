@@ -54,8 +54,8 @@ void	heap_pop(t_heap *heap)
 	while (2 * i + 1 < heap->size)
 	{
 		c = 2 * i + 1;
-		if (c + 1 < heap->size
-			&& req_less(&heap->items[c + 1], &heap->items[c]))
+		if (c + 1 < heap->size && req_less(&heap->items[c + 1],
+				&heap->items[c]))
 			c++;
 		if (!req_less(&heap->items[c], &heap->items[i]))
 			break ;

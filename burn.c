@@ -12,14 +12,14 @@
 
 #include "codex.h"
 
-static void	set_stop(t_config *config)
+void	set_stop(t_config *config)
 {
 	pthread_mutex_lock(&config->state_mutex);
 	config->stop = 1;
 	pthread_mutex_unlock(&config->state_mutex);
 }
 
-static void	wake_all(t_config *config)
+void	wake_all(t_config *config)
 {
 	int	i;
 
@@ -44,7 +44,7 @@ void	print_burnout(t_coder *coder)
 	pthread_mutex_unlock(&coder->config->log_mutex);
 }
 
-static int	is_burned(t_coder *coder)
+int	is_burned(t_coder *coder)
 {
 	long	last;
 
@@ -54,7 +54,7 @@ static int	is_burned(t_coder *coder)
 	return (get_time_ms() - last > coder->config->time_to_burnout);
 }
 
-static int	all_done(t_coder *coders, t_config *config)
+int	all_done(t_coder *coders, t_config *config)
 {
 	int	i;
 	int	done;
@@ -70,32 +70,4 @@ static int	all_done(t_coder *coders, t_config *config)
 		i++;
 	}
 	return (done);
-}
-
-void	*monitor_routine(void *arg)
-{
-	t_coder		*coders;
-	t_config	*config;
-	int			i;
-
-	coders = (t_coder *)arg;
-	config = coders[0].config;
-	while (1)
-	{
-		i = -1;
-		while (++i < config->number_of_coders)
-		{
-			if (is_burned(&coders[i]))
-			{
-				print_burnout(&coders[i]);
-				return (wake_all(config), NULL);
-			}
-		}
-		if (all_done(coders, config))
-		{
-			set_stop(config);
-			return (wake_all(config), NULL);
-		}
-		usleep(500);
-	}
 }

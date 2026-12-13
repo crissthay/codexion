@@ -1,4 +1,4 @@
-NAME    = Codexion
+NAME    = codexion
 HEADER  = codex.h
 CC      = cc
 CFLAGS  = -Wall -Wextra -Werror -I./
@@ -11,7 +11,8 @@ SRC     = main.c \
 		burn.c \
 		filo.c \
 		heap.c \
-		clean.c
+		clean.c \
+		filo2.c
 OBJ     = $(SRC:.c=.o)
 
 all: $(NAME)

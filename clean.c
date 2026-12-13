@@ -12,6 +12,34 @@
 
 #include "codex.h"
 
+void	*monitor_routine(void *arg)
+{
+	t_coder		*coders;
+	t_config	*config;
+	int			i;
+
+	coders = (t_coder *)arg;
+	config = coders[0].config;
+	while (1)
+	{
+		i = -1;
+		while (++i < config->number_of_coders)
+		{
+			if (is_burned(&coders[i]))
+			{
+				print_burnout(&coders[i]);
+				return (wake_all(config), NULL);
+			}
+		}
+		if (all_done(coders, config))
+		{
+			set_stop(config);
+			return (wake_all(config), NULL);
+		}
+		usleep(500);
+	}
+}
+
 int	print_error(char *msg)
 {
 	if (write(2, msg, strlen(msg)) < 0)

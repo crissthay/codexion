@@ -26,8 +26,8 @@ static long	request_key(t_coder *coder, t_dongle *dongle)
 
 static int	can_take(t_coder *coder, t_dongle *dongle)
 {
-	return (dongle->queue.items[0].id == coder->id
-		&& !dongle->taken && get_time_ms() >= dongle->available_at);
+	return (dongle->queue.items[0].id == coder->id && !dongle->taken
+		&& get_time_ms() >= dongle->available_at);
 }
 
 static void	wait_dongle(t_coder *coder, t_dongle *dongle)
@@ -44,7 +44,7 @@ static void	wait_dongle(t_coder *coder, t_dongle *dongle)
 		pthread_cond_wait(&dongle->cond, &dongle->mutex);
 }
 
-static int	take_one(t_coder *coder, t_dongle *dongle)
+int	take_one(t_coder *coder, t_dongle *dongle)
 {
 	pthread_mutex_lock(&dongle->mutex);
 	heap_push(&dongle->queue, request_key(coder, dongle), coder->id);
@@ -61,38 +61,11 @@ static int	take_one(t_coder *coder, t_dongle *dongle)
 	return (1);
 }
 
-static void	put_one(t_dongle *dongle, long cooldown)
+void	put_one(t_dongle *dongle, long cooldown)
 {
 	pthread_mutex_lock(&dongle->mutex);
 	dongle->taken = 0;
 	dongle->available_at = get_time_ms() + cooldown;
 	pthread_cond_broadcast(&dongle->cond);
 	pthread_mutex_unlock(&dongle->mutex);
-}
-
-int	take_dongles(t_coder *coder)
-{
-	t_dongle	*first;
-	t_dongle	*second;
-
-	first = coder->left;
-	second = coder->right;
-	if (coder->id % 2 == 0)
-	{
-		first = coder->right;
-		second = coder->left;
-	}
-	if (!take_one(coder, first))
-		return (0);
-	print_log(coder, "has taken a dongle");
-	if (!take_one(coder, second))
-		return (0);
-	print_log(coder, "has taken a dongle");
-	return (1);
-}
-
-void	put_dongles(t_coder *coder)
-{
-	put_one(coder->left, coder->config->dongle_cooldown);
-	put_one(coder->right, coder->config->dongle_cooldown);
 }

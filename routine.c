@@ -14,32 +14,33 @@
 
 int	is_stopped(t_config *config)
 {
-    int is_stopped;
+	int	is_stopped;
 
-    pthread_mutex_lock(&config->state_mutex);
-    is_stopped = config->stop;
-    pthread_mutex_unlock(&config->state_mutex);
-    return (is_stopped);
+	pthread_mutex_lock(&config->state_mutex);
+	is_stopped = config->stop;
+	pthread_mutex_unlock(&config->state_mutex);
+	return (is_stopped);
 }
 
 int	init_dongles(t_config *config)
 {
-    config->dongles = malloc(sizeof(t_dongle) * config->number_of_coders);
-    if (!config->dongles)
-	    return (0);
-    int i;
-    i = 0;
-    while (i < config->number_of_coders)
-    {
-        pthread_mutex_init(&config->dongles[i].mutex, NULL);
+	int	i;
+
+	config->dongles = malloc(sizeof(t_dongle) * config->number_of_coders);
+	if (!config->dongles)
+		return (0);
+	i = 0;
+	while (i < config->number_of_coders)
+	{
+		pthread_mutex_init(&config->dongles[i].mutex, NULL);
 		pthread_cond_init(&config->dongles[i].cond, NULL);
 		config->dongles[i].seq = 0;
 		config->dongles[i].queue.size = 0;
-        config->dongles[i].taken = 0;
-        config->dongles[i].available_at = 0;
-        i++;
-    }
-    return (1);
+		config->dongles[i].taken = 0;
+		config->dongles[i].available_at = 0;
+		i++;
+	}
+	return (1);
 }
 
 static void	*lonely_coder(t_coder *coder)
