@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:12:25 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/11/21 14:57:54 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:36:10 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ typedef struct s_config
 	int				number_of_compiles_required;
 	int				dongle_cooldown;
 	int				scheduler;
+	long			ticket;
 	pthread_mutex_t	log_mutex;
 	pthread_mutex_t	state_mutex;
 	int				stop;
@@ -80,7 +81,8 @@ int					take_dongles(t_coder *coder);
 int					print_error(char *msg);
 int					is_burned(t_coder *coder);
 int					all_done(t_coder *coders, t_config *config);
-int					take_one(t_coder *coder, t_dongle *dongle);
+int					try_take(t_coder *coder, t_dongle *lo, t_dongle *hi);
+
 
 // long
 long				get_time_ms(void);
@@ -99,7 +101,8 @@ void				print_burnout(t_coder *coder);
 void				cleanup(t_config *config, t_coder *coders);
 void				set_stop(t_config *config);
 void				wake_all(t_config *config);
-void	            put_one(t_dongle *dongle, long cooldown);
+void				enqueue(t_coder *coder, t_dongle *lo, t_dongle *hi);
+void				wait_a_bit(t_dongle *dongle);
 
 // t
 t_coder				*init_coders(t_config *config);
