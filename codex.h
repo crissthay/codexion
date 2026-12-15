@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:12:25 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/15 14:36:10 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:29:33 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,8 @@ void				set_stop(t_config *config);
 void				wake_all(t_config *config);
 void				enqueue(t_coder *coder, t_dongle *lo, t_dongle *hi);
 void				wait_a_bit(t_dongle *dongle);
+
+
 
 // t
 t_coder				*init_coders(t_config *config);
