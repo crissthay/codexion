@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:13:32 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/15 15:26:01 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:20:35 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ long	get_time_ms(void)
 void	init_config(t_config *config, char **argv)
 {
 	config->stop = 0;
+	config->ticket = 0;
 	pthread_mutex_init(&config->state_mutex, NULL);
 	config->number_of_coders = atoi(argv[1]);
 	config->time_to_burnout = atoi(argv[2]);

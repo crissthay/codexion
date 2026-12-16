@@ -1,4 +1,4 @@
-NAME    = codexion
+./codexion 5 1000 60 60 60 10 500 fifoNAME    = codexion
 HEADER  = codex.h
 CC      = cc
 CFLAGS  = -Wall -Wextra -Werror -I./
