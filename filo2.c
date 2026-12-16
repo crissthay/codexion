@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:29:21 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/16 17:29:22 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:20:54 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,4 +60,17 @@ void	put_dongles(t_coder *coder)
 {
 	put_one(coder->left, coder->config->dongle_cooldown);
 	put_one(coder->right, coder->config->dongle_cooldown);
+}
+
+///funcao axiliar
+
+int	can_compile(t_coder *coder)
+{
+	int	compiles;
+
+	pthread_mutex_lock(&coder->config->state_mutex);
+	compiles = (coder->compiles
+			< coder->config->number_of_compiles_required);
+	pthread_mutex_unlock(&coder->config->state_mutex);
+	return (compiles && !is_stopped(coder->config));
 }

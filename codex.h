@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:12:25 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/15 15:29:33 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:21:25 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ int					print_error(char *msg);
 int					is_burned(t_coder *coder);
 int					all_done(t_coder *coders, t_config *config);
 int					try_take(t_coder *coder, t_dongle *lo, t_dongle *hi);
+int					can_compile(t_coder *coder);
 
 
 // long

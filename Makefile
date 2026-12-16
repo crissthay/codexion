@@ -15,7 +15,7 @@ SRC     = main.c \
 		filo2.c
 OBJ     = $(SRC:.c=.o)
 
-NUM_CODERS		= 2
+NUM_CODERS		= 2 
 TT_BURNOUT		= 3030
 TT_COMPILE		= 200
 TT_DEBUG		= 100

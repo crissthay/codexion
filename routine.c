@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:13:30 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/16 17:29:27 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:24:24 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ void	*coder_routine(void *arg)
 		return (lonely_coder(coder));
 	if (coder->id % 2 == 0)
 		usleep(100);
-	while (!is_stopped(coder->config))
+	while (!is_stopped(coder->config) && can_compile(coder))
 	{
 		if (!take_dongles(coder))
 			break ;
