@@ -6,7 +6,7 @@ RM      = rm -f
 
 SRC     = main.c \
 		parse.c \
-		ultis.c \
+		utils.c \
 		routine.c \
 		burn.c \
 		filo.c \
@@ -15,7 +15,7 @@ SRC     = main.c \
 		filo2.c
 OBJ     = $(SRC:.c=.o)
 
-NUM_CODERS		= 5
+NUM_CODERS		= 2
 TT_BURNOUT		= 3030
 TT_COMPILE		= 200
 TT_DEBUG		= 100

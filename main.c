@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:13:24 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/15 15:25:56 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:40:41 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	check_arg(char *arg, int index)
 	if (index == 8)
 	{
 		if (strcmp(arg, "fifo") != 0 && strcmp(arg, "edf") != 0)
-			return (print_error("ERROR - Arg 8 just can be fifo/edf\n"));
+			return (print_error("ERROR - Arg 8 only can be fifo/edf\n"));
 		return (1);
 	}
 	if (is_valid_number(arg) == 0 || is_max(arg) == 0)
@@ -71,6 +71,8 @@ int	main(int argc, char **argv)
 
 	if (!validate_args(argc, argv))
 		return (1);
+	if (atoi(argv[1]) > 200)
+		return (print_error("ERROR - Maximun number is 200"));
 	init_config(&config, argv);
 	if (!init_dongles(&config))
 		return (1);
