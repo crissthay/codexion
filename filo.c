@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 14:55:59 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/15 15:27:48 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:50:13 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,11 +64,7 @@ int	try_take(t_coder *coder, t_dongle *lo, t_dongle *hi)
 
 void	wait_a_bit(t_dongle *dongle)
 {
-	struct timespec	ts;
-	long			ms;
-
-	ms = get_time_ms() + 1;
-	ts.tv_sec = ms / 1000;
-	ts.tv_nsec = (ms % 1000) * 1000000;
-	pthread_cond_timedwait(&dongle->cond, &dongle->mutex, &ts);
+	pthread_mutex_unlock(&dongle->mutex);
+	usleep(200);
+	pthread_mutex_lock(&dongle->mutex);
 }
