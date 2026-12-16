@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: migteixe <migteixe@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 14:56:02 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/15 15:25:28 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:11:03 by migteixe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,17 +30,11 @@ static void	req_swap(t_req *a, t_req *b)
 
 void	heap_push(t_heap *heap, long key, int id)
 {
-	int	i;
-
-	i = heap->size;
+	heap->items[heap->size].key = key;
+	heap->items[heap->size].id = id;
 	heap->size++;
-	heap->items[i].key = key;
-	heap->items[i].id = id;
-	while (i > 0 && req_less(&heap->items[i], &heap->items[(i - 1) / 2]))
-	{
-		req_swap(&heap->items[i], &heap->items[(i - 1) / 2]);
-		i = (i - 1) / 2;
-	}
+	if (heap->size == 2 && heap->items[0].key > key)
+		req_swap(&heap->items[0], &heap->items[1]);
 }
 
 void	heap_pop(t_heap *heap)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ultis.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: migteixe <migteixe@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:13:32 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/16 15:20:35 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:30:48 by migteixe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

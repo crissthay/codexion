@@ -1,4 +1,4 @@
-./codexion 5 1000 60 60 60 10 500 fifoNAME    = codexion
+NAME    = codexion
 HEADER  = codex.h
 CC      = cc
 CFLAGS  = -Wall -Wextra -Werror -I./
@@ -15,6 +15,17 @@ SRC     = main.c \
 		filo2.c
 OBJ     = $(SRC:.c=.o)
 
+NUM_CODERS		= 5
+TT_BURNOUT		= 3030
+TT_COMPILE		= 200
+TT_DEBUG		= 100
+TT_REFACTOR		= 100
+MIN_COMPILE		= 3
+DONGLE_CD		= 800
+SCHED			= edf
+
+ARGS = $(NUM_CODERS) $(TT_BURNOUT) $(TT_COMPILE) $(TT_DEBUG) $(TT_REFACTOR) $(MIN_COMPILE) $(DONGLE_CD) $(SCHED)
+
 all: $(NAME)
 
 $(NAME): $(OBJ)
@@ -23,6 +34,15 @@ $(NAME): $(OBJ)
 
 %.o: %.c $(HEADER)
 	@$(CC) $(CFLAGS) -c $< -o $@
+
+run:
+	./$(NAME) $(ARGS)
+
+valg: 
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes -s ./$(NAME) $(ARGS)
+
+helg:
+	valgrind --tool=helgrind ./$(NAME) $(ARGS)
 
 clean:
 	@$(RM) $(OBJ)

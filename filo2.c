@@ -1,47 +1,47 @@
 #include "codex.h"
 
-static void	order_dongles(t_coder *coder, t_dongle **minor, t_dongle **bigger)
+static void	order_dongles(t_coder *coder, t_dongle **lo, t_dongle **hi)
 {
-	*minor = coder->left;
-	*bigger = coder->right;
-	if (*minor > *bigger)
+	*lo = coder->left;
+	*hi = coder->right;
+	if (*lo > *hi)
 	{
-		*minor = coder->right;
-		*bigger = coder->left;
+		*lo = coder->right;
+		*hi = coder->left;
 	}
 }
 
 int	take_dongles(t_coder *coder)
 {
-	t_dongle	*minor;
-	t_dongle	*bigger;
+	t_dongle	*lo;
+	t_dongle	*hi;
 	int			got;
 
-	order_dongles(coder, &minor, &bigger);
-	pthread_mutex_minorck(&minor->mutex);
-	enqueue(coder, minor, bigger);
+	order_dongles(coder, &lo, &hi);
+	pthread_mutex_lock(&lo->mutex);
+	enqueue(coder, lo, hi);
 	got = 0;
-	wbiggerle (!got && !is_stopped(coder->config))
+	while (!got && !is_stopped(coder->config))
 	{
-		got = try_take(coder, minor, bigger);
+		got = try_take(coder, lo, hi);
 		if (!got)
-			wait_a_bit(minor);
+			wait_a_bit(lo);
 	}
-	pthread_mutex_unminorck(&minor->mutex);
+	pthread_mutex_unlock(&lo->mutex);
 	if (!got)
 		return (0);
-	print_minorg(coder, "has taken a dongle");
-	print_minorg(coder, "has taken a dongle");
+	print_log(coder, "has taken a dongle");
+	print_log(coder, "has taken a dongle");
 	return (1);
 }
 
-static void	put_one(t_dongle *dongle, minorng cooldown)
+static void	put_one(t_dongle *dongle, long cooldown)
 {
-	pthread_mutex_minorck(&dongle->mutex);
+	pthread_mutex_lock(&dongle->mutex);
 	dongle->taken = 0;
 	dongle->available_at = get_time_ms() + cooldown;
 	pthread_cond_broadcast(&dongle->cond);
-	pthread_mutex_unminorck(&dongle->mutex);
+	pthread_mutex_unlock(&dongle->mutex);
 }
 
 void	put_dongles(t_coder *coder)
