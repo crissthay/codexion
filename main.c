@@ -6,7 +6,7 @@
 /*   By: tmontezu <tmontezu@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 18:13:24 by tmontezu          #+#    #+#             */
-/*   Updated: 2026/12/16 17:40:41 by tmontezu         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:47:02 by tmontezu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,25 +43,34 @@ static int	validate_args(int argc, char **argv)
 	return (1);
 }
 
-static void	run_simulation(t_config *config, t_coder *coders)
+static void run_simulation(t_config *config, t_coder *coders)
 {
-	pthread_t	monitor;
-	int			i;
+    pthread_t monitor;
+    int       i;
+    int       ret;
 
-	i = 0;
-	while (i < config->number_of_coders)
-	{
-		pthread_create(&coders[i].thread, NULL, coder_routine, &coders[i]);
-		i++;
-	}
-	pthread_create(&monitor, NULL, monitor_routine, coders);
-	pthread_join(monitor, NULL);
-	i = 0;
-	while (i < config->number_of_coders)
-	{
-		pthread_join(coders[i].thread, NULL);
-		i++;
-	}
+    i = 0;
+    while (i < config->number_of_coders)
+    {
+        ret = pthread_create(&coders[i].thread, NULL,
+                coder_routine, &coders[i]);
+        if (ret != 0)
+        {
+            printf("Error creating thread %d\n", i);
+            return;
+        }
+        i++;
+    }
+
+    pthread_create(&monitor, NULL, monitor_routine, coders);
+    pthread_join(monitor, NULL);
+
+    i = 0;
+    while (i < config->number_of_coders)
+    {
+        pthread_join(coders[i].thread, NULL);
+        i++;
+    }
 }
 
 int	main(int argc, char **argv)
